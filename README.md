@@ -1,37 +1,46 @@
-# Moon AI — Minecraft 26.2 Fabric
+# AI — Windows desktop assistant
 
-Moon AI replaces the former Moon Menu module/HUD interface with an in-game AI chat assistant.
-
-## Use
-- Install `Moon-AI-2.4.jar` into the Minecraft 26.2 Fabric mods folder.
-- Launch Minecraft with Fabric Loader 0.20.1+ and Fabric API for 26.2.
-- Press **Right Shift** to open Moon AI.
-- Choose **Settings**, enter an OpenAI API key, and save.
-- Set a model ID available to the API account. The default is `gpt-6.3-astra`.
-- Turn web search on or off in Settings.
+This repository is a standalone Windows desktop chatbot. The former Minecraft mod-menu project is preserved on the branch \`backup-before-moon-ai-2026-12-17\`.
 
 ## Features
-- In-game chat screen and conversation sidebar
-- Streaming responses from the OpenAI Responses API
-- Reasoning effort set to high
+- Windows desktop interface with conversation sidebar and local chat history
+- OpenAI Responses API with streamed answers
+- GPT-6.3 Astra selected by default
+- Maximum reasoning effort by default
 - Optional built-in web search
-- Configurable model ID
-- Conversation history stored locally
-- Runs network requests away from the Minecraft render thread
-- No third-party runtime libraries added
+- Attach and analyze images, PDFs, and text/code files
+- Stop an in-progress answer
+- API key encrypted with Electron safeStorage on Windows
+- GitHub Actions builds a Windows installer
 
-## Local data and API usage
-Settings are stored in `.minecraft/config/moon-ai.json`; conversation history is stored in `.minecraft/config/moon-ai-history.json`. The API key is stored locally in the settings file, so do not share that file or upload it publicly. Alternatively, set the `MOON_AI_API_KEY` environment variable; it takes priority over the saved key.
+## Requirements
+- Windows 10 or Windows 11, 64-bit
+- Node.js 20 or newer to run from source
+- An OpenAI API key and API access
 
-OpenAI API access and billing are separate from a ChatGPT subscription. API calls, output tokens, and optional web-search calls can incur charges. An adult may need to help with the API account and billing setup. Check the provider's current pricing before using the flagship model.
+API access and usage are billed separately from a ChatGPT subscription. A parent or guardian should help with API account setup and billing. The app does not include free API usage.
 
-## Build
-Requires Java 25 and Gradle 9.8:
-```bash
-gradle build
-```
-The remapped mod JAR is written to `build/libs/Moon-AI-2.4.jar`.
-GitHub Actions builds the JAR on pushes to `main` and publishes it as a prerelease asset tagged `moon-ai-latest`.
+## Run from source
+\`\`\`powershell
+npm install
+npm start
+\`\`\`
 
-## Notes
-This is an API-powered client, not a local model. Internet access is required while chatting. The configured model determines answer quality and availability; this project does not claim identical behavior to Claude. Image/file uploads and voice are not included in this initial in-game version.
+Open Settings, enter your API key, and save. The app uses the configured model ID and reasoning effort.
+
+## Build a Windows installer locally
+\`\`\`powershell
+npm install
+npm run dist
+\`\`\`
+
+The installer is written to \`release/AI-Setup-1.0.0.exe\`.
+
+## Security
+The API key is encrypted with Electron \`safeStorage\` and kept in the local Windows user profile. It is never exposed to renderer JavaScript. Do not share the app's settings file or API key.
+
+## Model
+The default model ID is \`gpt-6.3-astra\`. It can be changed in Settings to another model available to the API account. This app uses the Responses API, configurable reasoning effort, and optional web search. It aims for strong frontier-model capability, but does not guarantee identical performance to Claude.
+
+## Project history
+The earlier Fabric 26.2 mod-menu project is preserved in the backup branch. The active \`main\` branch is the Windows AI desktop app.

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self';">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-icon">A</div>
+      <div class="brand-copy"><strong>AI</strong><span>PERSONAL WORKSPACE</span></div>
+    </div>
+    <button id="newChat" class="new-chat"><span class="plus">＋</span> New chat <kbd>Ctrl K</kbd></button>
+    <div class="section-label">YOUR CHATS</div>
+    <div id="history" class="history-list"></div>
+    <div class="sidebar-footer">
+      <div class="privacy"><span class="privacy-dot"></span><div><strong>Private workspace</strong><small>Your chat history stays on this PC</small></div></div>
+      <button id="settingsSidebar" class="settings-button"><span class="settings-icon">⚙</span> Settings</button>
+      <div class="profile"><div class="profile-avatar">U</div><div><strong>Local profile</strong><small>Desktop app</small></div><span class="more">•••</span></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="breadcrumbs"><span>Workspace</span><i>/</i><strong id="chatTitle">New chat</strong></div>
+      <div class="topbar-right"><span class="connection"><i></i> Ready</span><button id="settingsTop" class="top-settings" aria-label="Settings">⚙</button></div>
+    </header>
+
+    <section id="welcome" class="welcome">
+      <div class="welcome-mark"><span>A</span><b></b></div>
+      <div class="overline">YOUR AI ASSISTANT</div>
+      <h1>What are we<br><em>thinking about?</em></h1>
+      <p>Reason through hard problems, build projects, explore ideas, and get useful answers with an AI that can search the web and understand your files.</p>
+      <div class="prompt-cards">
+        <button class="prompt-card" data-prompt="Help me design and build a Windows desktop application. Start by outlining the architecture and the first implementation steps."><span class="card-icon code-icon">⌘</span><span><b>Build something</b><small>Plan, code, debug and improve a project</small></span><i>↗</i></button>
+        <button class="prompt-card" data-prompt="Explain a challenging topic clearly, step by step, with practical examples."><span class="card-icon learn-icon">◈</span><span><b>Understand a topic</b><small>Explore an idea from first principles</small></span><i>↗</i></button>
+        <button class="prompt-card" data-prompt="Research a current topic using web search. Separate verified facts from uncertainty and cite useful sources."><span class="card-icon search-icon">⌕</span><span><b>Research something</b><small>Search the web and compare information</small></span><i>↗</i></button>
+      </div>
+    </section>
+
+    <section id="chatView" class="chat-view hidden">
+      <div id="messages" class="messages"></div>
+    </section>
+
+    <footer class="composer-area">
+      <div id="attachmentTray" class="attachment-tray hidden"></div>
+      <div class="composer">
+        <textarea id="prompt" rows="1" placeholder="Message AI..." aria-label="Message AI"></textarea>
+        <div class="composer-controls">
+          <div class="composer-left">
+            <button id="attachButton" class="tool-button" title="Attach a file">＋ <span>Attach</span></button>
+            <button id="webButton" class="tool-button active" title="Toggle web search"><span class="globe">◎</span> <span>Web search</span></button>
+            <span class="model-tag"><span>✦</span><b id="modelTag">gpt-6.3-astra</b></span>
+          </div>
+          <div class="composer-right"><span class="enter-hint">Enter to send · Shift + Enter for a new line</span><button id="stopButton" class="stop-button hidden">Stop</button><button id="sendButton" class="send-button" aria-label="Send">↑</button></div>
+        </div>
+      </div>
+      <div class="disclaimer">AI can make mistakes. Check important information and sources.</div>
+    </footer>
+  </main>
+</div>
+
+<div id="settingsModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+  <div class="modal-backdrop"></div>
+  <section class="settings-dialog">
+    <header class="modal-header"><div><span class="overline">PREFERENCES</span><h2 id="settingsTitle">Settings</h2></div><button id="closeSettings" class="close-button" aria-label="Close">×</button></header>
+    <div class="setting-block">
+      <label for="apiKey">OpenAI API key</label>
+      <p>Your key is encrypted using Windows secure storage. It is never sent to the chat interface after saving.</p>
+      <input id="apiKey" type="password" autocomplete="off" placeholder="Paste API key here">
+      <div id="keyStatus" class="field-status">No key saved</div>
+    </div>
+    <div class="setting-block">
+      <label for="modelInput">Model ID</label>
+      <input id="modelInput" type="text" spellcheck="false" value="gpt-6.3-astra">
+      <div class="field-status">Default: gpt-6.3-astra — high-capability reasoning and coding model.</div>
+    </div>
+    <div class="setting-row">
+      <div><label for="reasoning">Reasoning effort</label><p>Higher effort can help on difficult tasks and can increase usage.</p></div>
+      <select id="reasoning"><option value="max">Max</option><option value="xhigh">Extra high</option><option value="high">High</option><option value="medium">Medium</option></select>
+    </div>
+    <div class="setting-row">
+      <div><label for="webSearchSetting">Web search</label><p>Let the model search the web when useful.</p></div>
+      <label class="switch"><input id="webSearchSetting" type="checkbox" checked><span></span></label>
+    </div>
+    <div class="modal-actions"><button id="removeKey" class="remove-key">Remove saved key</button><button id="saveSettings" class="save-button">Save settings</button></div>
+    <div class="billing-note">API usage is billed separately from ChatGPT. Ask a parent or guardian to help with API account setup and billing. Never share your key or settings file.</div>
+  </section>
+</div>
+
+<script src="../node_modules/markdown-it/dist/markdown-it.min.js"></script>
+<script src="renderer.js"></script>
+</body>
+</html>

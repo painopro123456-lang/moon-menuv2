@@ -1,0 +1,35 @@
+{
+  "name": "ai-desktop",
+  "version": "1.0.0",
+  "description": "A capable AI desktop assistant for Windows",
+  "main": "src/main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis"
+  },
+  "dependencies": {
+    "markdown-it": "^14.1.0"
+  },
+  "devDependencies": {
+    "electron": "^45.8.1",
+    "electron-builder": "^26.18.1"
+  },
+  "build": {
+    "appId": "com.desktop.ai",
+    "productName": "AI",
+    "asar": true,
+    "directories": { "output": "release" },
+    "win": {
+      "target": ["nsis"],
+      "artifactName": "AI-Setup-\${version}.\${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "AI"
+    }
+  }
+}

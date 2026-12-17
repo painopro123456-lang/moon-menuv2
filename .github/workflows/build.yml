@@ -1,42 +1,47 @@
-name: Build Moon AI
+name: Build AI Windows App
+
 on:
   push:
     branches: [ main ]
   workflow_dispatch:
+
 permissions:
   contents: write
+
 jobs:
-  build:
-    runs-on: ubuntu-latest
+  windows:
+    runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
         with:
-          distribution: temurin
-          java-version: '25'
-      - uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '9.8.0'
-      - name: Build remapped Fabric mod
-        run: gradle build
-      - name: Inspect JAR output
+          node-version: '24'
+          cache: 'npm'
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Build Windows installer
+        run: npm run dist
+      - name: Inspect installer output
+        shell: pwsh
         run: |
-          echo "Contents of build/libs:"
-          ls -lah build/libs || true
-          find build/libs -maxdepth 1 -type f -name '*.jar' -print
-          test -n "$(find build/libs -maxdepth 1 -type f -name '*.jar' -print -quit)"
-      - name: Upload JAR
+          Get-ChildItem release
+          if (-not (Get-ChildItem release -Filter 'AI-Setup-*.exe')) {
+            throw 'Windows installer was not created.'
+          }
+      - name: Upload installer
         uses: actions/upload-artifact@v4
         with:
-          name: moon-ai-minecraft-26.2-${{ github.run_number }}
-          path: build/libs/*.jar
+          name: AI-Windows-Installer-\${{ github.run_number }}
+          path: release/AI-Setup-*.exe
           if-no-files-found: error
-      - name: Publish latest JAR
+      - name: Publish latest installer
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: moon-ai-latest
-          name: Moon AI latest
-          body: In-game AI assistant for Minecraft 26.2 Fabric.
+          tag_name: ai-windows-latest
+          name: AI Windows App latest
+          body: Windows desktop AI chatbot installer.
           prerelease: true
-          files: build/libs/*.jar
+          files: release/AI-Setup-*.exe
           fail_on_unmatched_files: true
