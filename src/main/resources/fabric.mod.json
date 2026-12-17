@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "id": "moonmenu",
   "version": "${version}",
-  "name": "Moon Menu",
-  "description": "A new modular client interface for Minecraft 26.2.",
-  "authors": ["Moon Menu"],
+  "name": "Moon AI",
+  "description": "An in-game AI assistant powered by the OpenAI Responses API.",
+  "authors": ["Moon AI"],
   "license": "MIT",
   "environment": "client",
   "entrypoints": {

@@ -1,4 +1,4 @@
-name: Build Moon Menu V2
+name: Build Moon AI
 on:
   push:
     branches: [ main ]
@@ -17,20 +17,20 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '9.8.0'
-      - name: Build
+      - name: Build remapped Fabric mod
         run: gradle build
       - name: Upload JAR
         uses: actions/upload-artifact@v4
         with:
-          name: moon-menu-v2-${{ github.run_number }}
-          path: build/libs/*.jar
+          name: moon-ai-minecraft-26.2-${{ github.run_number }}
+          path: build/libs/Moon AI V*.jar
           if-no-files-found: error
-      - name: Publish direct JAR
+      - name: Publish latest JAR
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: moon-menu-v2-latest
-          name: Moon Menu V2 latest
-          body: Fresh independent Moon Menu V2 build for Minecraft 26.2 Fabric.
+          tag_name: moon-ai-latest
+          name: Moon AI latest
+          body: In-game AI assistant for Minecraft 26.2 Fabric.
           prerelease: true
-          files: build/libs/*.jar
+          files: build/libs/Moon AI V*.jar
           fail_on_unmatched_files: true

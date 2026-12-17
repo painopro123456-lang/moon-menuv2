@@ -23,10 +23,13 @@ processResources {
     filesMatching("fabric.mod.json") { expand "version": project.version }
 }
 
-tasks.withType(JavaCompile).configureEach { options.release = 25 }
+tasks.withType(JavaCompile).configureEach {
+    options.release = 25
+    options.encoding = "UTF-8"
+}
 
 tasks.withType(AbstractArchiveTask).configureEach {
-    if (name == "remapJar") archiveFileName = "Moon Menu V${project.version}.jar"
+    if (name == "remapJar") archiveFileName = "Moon AI V${project.version}.jar"
 }
 
 java {

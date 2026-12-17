@@ -5,4 +5,4 @@ pluginManagement {
         gradlePluginPortal()
     }
 }
-rootProject.name = 'moon-menu-v2'
+rootProject.name = 'moon-ai'
