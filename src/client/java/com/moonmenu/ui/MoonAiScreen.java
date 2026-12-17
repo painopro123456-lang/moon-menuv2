@@ -9,7 +9,6 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.CharacterEvent;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.util.SelectionManager;
 import net.minecraft.network.chat.Component;
 import org.lwjgl.glfw.GLFW;
 
@@ -231,7 +230,7 @@ public final class MoonAiScreen extends Screen {
         }
         if (!promptFocused) return super.keyPressed(event);
         if (control && key == GLFW.GLFW_KEY_V) {
-            String clip = SelectionManager.getClipboardContents(Minecraft.getInstance());
+            String clip = Minecraft.getInstance().keyboardHandler.getClipboard();
             if (clip != null && !clip.isEmpty() && promptText.length() < 6000) {
                 promptText += clip.substring(0, Math.min(clip.length(), 6000 - promptText.length()));
             }
