@@ -278,7 +278,7 @@ async function sendMessage(text) {
     () => {}
   );
 
-  const requestMessages = conversation.messages.map(message => ({
+  const requestMessages = conversation.messages.slice(0, -1).map(message => ({
     role: message.role,
     content: message.content,
     attachments: message.attachments || []

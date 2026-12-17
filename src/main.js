@@ -124,13 +124,21 @@ const textExtensions = new Set([
 ]);
 const mimeMap = {
   ".png":"image/png",".jpg":"image/jpeg",".jpeg":"image/jpeg",".webp":"image/webp",
-  ".gif":"image/gif",".bmp":"image/bmp",".pdf":"application/pdf"
+  ".gif":"image/gif",".bmp":"image/bmp",".pdf":"application/pdf",
+  ".doc":"application/msword",
+  ".docx":"application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  ".ppt":"application/vnd.ms-powerpoint",
+  ".pptx":"application/vnd.openxmlformats-officedocument.presentationml.presentation",
+  ".rtf":"application/rtf",
+  ".odt":"application/vnd.oasis.opendocument.text",
+  ".xls":"application/vnd.ms-excel",
+  ".xlsx":"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
 };
 ipcMain.handle("files:choose", async () => {
   const picked = await dialog.showOpenDialog(mainWindow, {
     title: "Attach files", properties: ["openFile", "multiSelections"],
     filters: [{ name: "Images, PDFs and text/code", extensions: [
-      "png","jpg","jpeg","webp","gif","bmp","pdf","txt","md","csv","json","xml","html",
+      "png","jpg","jpeg","webp","gif","bmp","pdf","doc","docx","ppt","pptx","rtf","odt","xls","xlsx","txt","md","csv","json","xml","html",
       "css","js","jsx","ts","tsx","py","java","kt","gradle","properties","yml","yaml",
       "toml","ini","log","sql","sh","bat","c","cpp","h","hpp","cs","go","rs","php","rb"
     ]}]
@@ -148,7 +156,8 @@ ipcMain.handle("files:choose", async () => {
     if (textExtensions.has(ext)) {
       out.push({ name, mime, kind: "text", text: data.toString("utf8").slice(0, 200000) });
     } else {
-      out.push({ name, mime, kind: mime.startsWith("image/") ? "image" : "pdf", base64: data.toString("base64") });
+      const kind = mime.startsWith("image/") ? "image" : ext === ".pdf" ? "pdf" : "document";
+      out.push({ name, mime, kind, base64: data.toString("base64") });
     }
   }
   return out;
@@ -166,11 +175,12 @@ function buildContent(message) {
         image_url: "data:" + file.mime + ";base64," + file.base64,
         detail: "high"
       });
-    } else if (file.kind === "pdf" && file.base64) {
+    } else if ((file.kind === "pdf" || file.kind === "document") && file.base64) {
       parts.push({
         type: "input_file",
         filename: file.name,
-        file_data: "data:application/pdf;base64," + file.base64
+        file_data: "data:" + file.mime + ";base64," + file.base64,
+        detail: "high"
       });
     }
   }
