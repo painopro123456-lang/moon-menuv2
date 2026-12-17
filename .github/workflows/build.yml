@@ -23,7 +23,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: moon-ai-minecraft-26.2-${{ github.run_number }}
-          path: build/libs/Moon AI V*.jar
+          path: build/libs/Moon-AI-*.jar
           if-no-files-found: error
       - name: Publish latest JAR
         uses: softprops/action-gh-release@v2
@@ -32,5 +32,5 @@ jobs:
           name: Moon AI latest
           body: In-game AI assistant for Minecraft 26.2 Fabric.
           prerelease: true
-          files: build/libs/Moon AI V*.jar
+          files: build/libs/Moon-AI-*.jar
           fail_on_unmatched_files: true

@@ -3,7 +3,7 @@
 Moon AI replaces the former Moon Menu module/HUD interface with an in-game AI chat assistant.
 
 ## Use
-- Install the built JAR into the Minecraft 26.2 Fabric mods folder.
+- Install `Moon-AI-2.4.jar` into the Minecraft 26.2 Fabric mods folder.
 - Launch Minecraft with Fabric Loader 0.20.1+ and Fabric API for 26.2.
 - Press **Right Shift** to open Moon AI.
 - Choose **Settings**, enter an OpenAI API key, and save.
@@ -30,8 +30,8 @@ Requires Java 25 and Gradle 9.8:
 ```bash
 gradle build
 ```
-The remapped JAR is written to `build/libs/Moon AI V2.4.jar`.
+The remapped mod JAR is written to `build/libs/Moon-AI-2.4.jar`.
 GitHub Actions builds the JAR on pushes to `main` and publishes it as a prerelease asset tagged `moon-ai-latest`.
 
 ## Notes
-This is an API-powered client, not a local model. Internet access is required while chatting. The configured model determines answer quality and availability; this project does not claim identical behavior to Claude.
+This is an API-powered client, not a local model. Internet access is required while chatting. The configured model determines answer quality and availability; this project does not claim identical behavior to Claude. Image/file uploads and voice are not included in this initial in-game version.
