@@ -94,7 +94,7 @@ public final class ResponsesApi {
                 .thenAccept(response -> {
                     if (response.statusCode() < 200 || response.statusCode() >= 300) {
                         try (Stream<String> lines = response.body()) {
-                            String details = lines.limit(25).reduce("", (a, b) -> a + b + "\\n");
+                            String details = lines.limit(25).reduce("", (a, b) -> a + b + "\n");
                             onError.accept("OpenAI API returned HTTP " + response.statusCode() + ": " + details);
                         }
                         return;
@@ -112,7 +112,7 @@ public final class ResponsesApi {
                                     if (failed) return;
                                 }
                             } else if (line.startsWith("data:")) {
-                                if (eventData.length() > 0) eventData.append('\\n');
+                                if (eventData.length() > 0) eventData.append('\n');
                                 eventData.append(line.substring(5).trim());
                             }
                         }

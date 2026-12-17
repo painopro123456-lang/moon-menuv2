@@ -72,7 +72,7 @@ public final class MoonAiScreen extends Screen {
                     ChatStore.saveChanges(conversations, targetConversation);
                 }),
                 error -> Minecraft.getInstance().execute(() -> {
-                    assistant.text += (assistant.text.isBlank() ? "" : "\\n\\n") + "Error: " + error;
+                    assistant.text += (assistant.text.isBlank() ? "" : "\n\n") + "Error: " + error;
                     busy = false;
                     ChatStore.saveChanges(conversations, targetConversation);
                 }));
@@ -230,7 +230,6 @@ public final class MoonAiScreen extends Screen {
             return true;
         }
         if (!promptFocused) return super.keyPressed(event);
-        if (control && key == GLFW.GLFW_KEY_A) return true;
         if (control && key == GLFW.GLFW_KEY_V) {
             String clip = SelectionManager.getClipboardContents(Minecraft.getInstance());
             if (clip != null && !clip.isEmpty() && promptText.length() < 6000) {
@@ -244,7 +243,7 @@ public final class MoonAiScreen extends Screen {
             return true;
         }
         if (key == GLFW.GLFW_KEY_ENTER || key == GLFW.GLFW_KEY_KP_ENTER) {
-            if (shift) promptText += "\\n";
+            if (shift) promptText += "\n";
             else send();
             return true;
         }
@@ -263,7 +262,7 @@ public final class MoonAiScreen extends Screen {
     @Override
     public boolean mouseScrolled(double mouseX, double mouseY, double horizontalAmount, double verticalAmount) {
         if (mouseX > SIDEBAR) {
-            scrollOffset += (int) Math.round(-verticalAmount * 36);
+            scrollOffset += (int) Math.round(verticalAmount * 36);
             return true;
         }
         return super.mouseScrolled(mouseX, mouseY, horizontalAmount, verticalAmount);
@@ -275,7 +274,7 @@ public final class MoonAiScreen extends Screen {
             result.add(" ");
             return result;
         }
-        for (String paragraph : text.replace("\\r", "").split("\\n", -1)) {
+        for (String paragraph : text.replace("\r", "").split("\n", -1)) {
             if (paragraph.isEmpty()) {
                 result.add(" ");
                 continue;
